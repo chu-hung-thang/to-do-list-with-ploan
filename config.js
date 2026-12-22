@@ -3,12 +3,12 @@ window.APP_CONFIG = {
   USERS: [
     {
       username: "nguyenphuongloan",
-      password: "0325531583",
+      password: "15032007",
       displayName: "PLoan"
     },
     {
       username: "chuhungthang",
-      password: "0388299319",
+      password: "28082001",
       displayName: "HThang"
     }
   ],
