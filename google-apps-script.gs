@@ -24,6 +24,15 @@ function jsonResponse_(obj) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
+function formatDateValue_(val) {
+  if (!val) return "";
+  if (Object.prototype.toString.call(val) === "[object Date]") {
+    return isNaN(val.getTime()) ? "" : val.toISOString();
+  }
+  const d = new Date(val);
+  return isNaN(d.getTime()) ? String(val) : d.toISOString();
+}
+
 function doGet() {
   try {
     const sheet = getSheet_();
@@ -43,7 +52,7 @@ function doGet() {
           title: String(row[1]),
           completed: row[2] === true || String(row[2]).toUpperCase() === "TRUE",
           proposer: String(row[3] || ""),
-          createdAt: row[4] ? new Date(row[4]).toISOString() : ""
+          createdAt: formatDateValue_(row[4])
         };
       });
 

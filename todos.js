@@ -45,10 +45,17 @@
     syncStatus.className = "sync-status" + (type ? " " + type : "");
   }
 
-  function formatDate(dateStr) {
-    if (!dateStr) return "—";
-    const d = new Date(dateStr);
-    if (Number.isNaN(d.getTime())) return String(dateStr);
+  function formatDate(dateStr, fallbackId) {
+    let source = dateStr;
+    if (!source && fallbackId) {
+      const ts = Number(String(fallbackId).split("_")[0]);
+      if (!Number.isNaN(ts) && ts > 1000000000000) {
+        source = ts;
+      }
+    }
+    if (!source) return "—";
+    const d = new Date(source);
+    if (Number.isNaN(d.getTime())) return String(source);
     return d.toLocaleDateString("vi-VN", {
       day: "2-digit",
       month: "2-digit",
@@ -206,7 +213,7 @@
       const dateTd = document.createElement("td");
       dateTd.className = "cell-date";
       dateTd.setAttribute("data-label", "Ngày đề xuất");
-      dateTd.textContent = formatDate(item.createdAt);
+      dateTd.textContent = formatDate(item.createdAt, item.id);
 
       tr.appendChild(sttTd);
       tr.appendChild(titleTd);
@@ -309,8 +316,7 @@
     const nextState = checkbox.checked;
     const title = nextState ? "Xác nhận hoàn thành" : "Chuyển lại việc cần làm";
     const message = nextState
-      ? `Xác nhận đã hoàn thành công việc "${item.title}"? Việc này sẽ chuyển sang bảng Danh sách các việc đã hoàn thành.`
-      : `Chuyển công việc "${item.title}" quay lại bảng Danh sách các việc cần làm?`;
+      ? `` : ``;
 
     const confirmed = await showConfirm(title, message);
     if (!confirmed) {
