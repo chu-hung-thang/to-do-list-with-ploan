@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng công việc - Các việc cần làm cùng PLoan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="board-page">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="logo-badge small" aria-hidden="true">💕</span>
+        <span class="brand-title">Các việc cần làm cùng PLoan</span>
+      </div>
+      <div class="user-actions">
+        <button id="refreshBtn" type="button" class="btn btn-secondary btn-sm" title="Tải lại">
+          Tải lại
+        </button>
+        <div class="theme-picker">
+          <button id="themeBtn" type="button" class="btn btn-secondary btn-sm" aria-haspopup="true"
+            aria-expanded="false">
+            Đổi giao diện
+          </button>
+          <div id="themeMenu" class="theme-menu" role="menu" hidden>
+            <button type="button" class="theme-option" data-theme="default" role="menuitem">
+              <span>💙</span>
+              <span class="theme-check" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="theme-option" data-theme="noel" role="menuitem">
+              <span>🎄</span>
+              <span class="theme-check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </div>
+        <button id="logoutBtn" type="button" class="btn btn-outline btn-sm">
+          Đăng xuất
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="board-container">
+    <section class="card add-task-card">
+      <form id="addTaskForm" class="add-task-form">
+        <input type="text" id="taskInput" class="task-input" placeholder="Nhập công việc cần làm..." required />
+        <input type="text" id="proposerInput" class="proposer-input" placeholder="Người đề xuất" readonly
+          aria-label="Người đề xuất (lấy theo tài khoản đang đăng nhập)" />
+        <button type="submit" id="addTaskBtn" class="btn btn-primary">
+          + Thêm việc
+        </button>
+      </form>
+      <div class="status-bar">
+        <span id="syncStatus" class="sync-status">Đang kết nối...</span>
+        <span id="taskSummary" class="task-summary"></span>
+      </div>
+    </section>
+
+    <div class="completed-toggle-wrap">
+      <button type="button" id="toggleCompletedBtn" class="btn btn-secondary completed-toggle-btn" aria-expanded="false"
+        aria-controls="completedSection">
+        <span>📋 Danh sách các việc đã làm (<span id="completedCount">0</span>)</span>
+        <span id="completedToggleIcon" class="toggle-icon">▼</span>
+      </button>
+    </div>
+
+    <section id="completedSection" class="card table-card" hidden>
+      <div class="table-section-header">
+        <h2>Danh sách các việc đã hoàn thành</h2>
+      </div>
+      <div class="table-wrapper">
+        <table class="todo-table">
+          <thead>
+            <tr>
+              <th class="col-stt">STT</th>
+              <th class="col-task">Danh sách các việc</th>
+              <th class="col-done">Hoàn thành</th>
+              <th class="col-proposer">Người đề xuất</th>
+              <th class="col-date">Ngày đề xuất</th>
+            </tr>
+          </thead>
+          <tbody id="completedTableBody">
+            <tr>
+              <td colspan="5" class="empty-state">Chưa có công việc nào đã hoàn thành.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card table-card">
+      <div class="table-section-header">
+        <h2>Danh sách các việc cần làm</h2>
+      </div>
+      <div class="table-wrapper">
+        <table class="todo-table">
+          <thead>
+            <tr>
+              <th class="col-stt">STT</th>
+              <th class="col-task">Danh sách các việc</th>
+              <th class="col-done">Hoàn thành</th>
+              <th class="col-proposer">Người đề xuất</th>
+              <th class="col-date">Ngày đề xuất</th>
+              <th class="col-action"></th>
+            </tr>
+          </thead>
+          <tbody id="todoTableBody">
+            <tr>
+              <td colspan="6" class="empty-state">Đang tải danh sách công việc...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+    <div class="modal-card">
+      <h3 id="confirmTitle">Xác nhận hoàn thành</h3>
+      <p id="confirmMessage"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirmCancelBtn" class="btn btn-outline btn-sm">Hủy</button>
+        <button type="button" id="confirmOkBtn" class="btn btn-primary btn-sm">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <script src="noel-scene.js"></script>
+  <script src="todos.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Các việc cần làm cùng PLoan - Đăng nhập</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-page">
+  <main class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="logo-badge" aria-hidden="true">💕</div>
+        <h1>Các việc cần làm cùng PLoan</h1>
+        <p class="subtitle">Góc nhỏ ghi lại những việc tụi mình làm cùng nhau ✨</p>
+      </div>
+
+      <form id="loginForm" class="login-form" novalidate>
+        <div class="form-group">
+          <label for="username">Tài khoản</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Nhập tài khoản"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Mật khẩu</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Nhập mật khẩu"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <p id="loginError" class="error-message" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-full">Đăng nhập</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <script src="noel-scene.js"></script>
+</body>
+</html>
